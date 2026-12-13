@@ -56,6 +56,13 @@ export interface WebServerFace {
     kind: 'exact' | 'prefix'
     path: string
     handler: (req: IncomingMessage, res: ServerResponse) => void | Promise<void>
+    /**
+     * Route admission policy. dsh ≥ 0.2.2-rc.2 defaults an omitted policy to
+     * `required`; this route is credential-free and enforces its own
+     * browser-trust fence (loopback/trustedHosts + same-origin), so it must
+     * opt out explicitly.
+     */
+    auth?: 'anonymous' | 'required' | 'deny'
   }): () => void
 }
 
@@ -305,5 +312,9 @@ export function registerInstancesApi(
     kind: 'prefix',
     path: NEBULA_API_PREFIX,
     handler: createInstancesApiHandler(settings, trustedHosts, namespace),
+    // The route is fenced by isTrustedApiRequest (loopback / deployment
+    // trustedHosts, same-origin); without the declaration the web server's
+    // authentication-by-default rule would refuse every settings-page call.
+    auth: 'anonymous',
   })
 }

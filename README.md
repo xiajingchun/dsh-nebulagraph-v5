@@ -96,29 +96,32 @@ The plugin is an out-of-tree DSH bundle: a plain npm package whose manifest
 declares a `dsh.bundle` patch. Any DSH installation can install it in one
 command, from any of these sources (the release tarball is the smoothest):
 
-> **Runtime compatibility.** This revision targets the **dsh 0.2.0-rc.2**
-> runtime generation (all `@deepseek-ai/dsh-*` packages were unified on that
-> version, and dsh-settings 0.2.0 replaced the settings-namespace API with
-> schema-derived entry forms). The profile loader refuses to mount a bundle
-> whose `peerDependencies` do not accept the running dsh version; install an
-> older dsh-nebula revision (or its release tarball) for a pre-0.2.0 runtime
-> instead of forcing the gate open with `dsh plugin allow-version`.
+> **Runtime compatibility.** This revision targets **dsh 0.3.0-rc.1** and
+> declares it in `engines.dsh`; the profile loader refuses to mount a bundle
+> whose `engines.dsh` (or, without it, `peerDependencies`) does not accept the
+> running dsh version. It compiles against the 0.3.0 client package generation
+> (React 19, dynamic `@deepseek-ai/dsh-client-ui-slots/client`) and declares
+> its plugin-owned settings route `auth: 'anonymous'` — the 0.2.2-rc.2+
+> web-server default of `required` would otherwise refuse the Settings →
+> NebulaGraph calls. Install an older dsh-nebula revision (or its release
+> tarball) for a pre-0.3.0 runtime instead of forcing the gate open with
+> `dsh plugin allow-version`.
 
 ```sh
 # recommended — the latest release's prebuilt tarball (stable URL, always current)
 dsh plugin --profile web add https://github.com/xiajingchun/dsh-nebulagraph-v5/releases/latest/download/dsh-nebula.tgz
 
 # a specific release (versioned, reproducible)
-dsh plugin --profile web add https://github.com/xiajingchun/dsh-nebulagraph-v5/releases/download/v0.2.0/dsh-nebula-0.2.0.tgz
+dsh plugin --profile web add https://github.com/xiajingchun/dsh-nebulagraph-v5/releases/download/v0.3.0/dsh-nebula-0.3.0.tgz
 
 # from the npm registry (once published)
 dsh plugin --profile web add dsh-nebula
 
 # straight from the git repository (builds from source — see note below)
-dsh plugin --profile web add github:xiajingchun/dsh-nebulagraph-v5#v0.2.0
+dsh plugin --profile web add github:xiajingchun/dsh-nebulagraph-v5#v0.3.0
 
 # from a local tarball / checkout while developing
-dsh plugin --profile web add /path/to/dsh-nebula-0.2.0.tgz
+dsh plugin --profile web add /path/to/dsh-nebula-0.3.0.tgz
 dsh plugin --profile web add link:/path/to/dsh-nebula
 ```
 
