@@ -20,7 +20,7 @@ import type {
   ConversationNodeDefinition,
 } from '@deepseek-ai/dsh-client-ui-conversation/client'
 import type { ChatNode } from '@deepseek-ai/dsh-client-ui-chat/client'
-import type { Translate, TranslateNS } from '@deepseek-ai/dsh-client-ui-slots'
+import type { Translate, TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
 // Type-only: pulls the conversation engine's Context merges (ctx.uiConversation)
 // and the conversation view contract into this compilation.
 import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
@@ -44,7 +44,7 @@ import type { InstancesView } from './instances-api.ts'
 import { en, zh } from './locales.ts'
 import type { NebulaLocaleKey } from './locales.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** NebulaGraph instance-profiles settings copy. */
     'settings.nebula': NebulaLocaleKey

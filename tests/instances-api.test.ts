@@ -14,6 +14,7 @@ import {
   isTrustedApiRequest,
   methodOf,
   readInstancesView,
+  registerInstancesApi,
   trustedHostsOf,
 } from '../src/index.ts'
 import type { SettingsFace } from '../src/index.ts'
@@ -315,5 +316,25 @@ describe('createInstancesApiHandler', () => {
     }), res)
     assert.deepEqual(status, [409])
     assert.equal(JSON.parse(body[0] ?? '').error.code, 'conflict')
+  })
+})
+
+describe('registerInstancesApi', () => {
+  it('registers an anonymous prefix route fenced by its own browser-trust check', () => {
+    const routes: Array<{ kind: string; path: string; auth?: string }> = []
+    const webServer = {
+      register: (route: { kind: string; path: string; auth?: string }) => {
+        routes.push(route)
+        return () => {}
+      },
+    }
+    const loader = { entries: () => [] }
+    registerInstancesApi({} as never, new FakeSettings(), webServer as never, loader, NAMESPACE)
+    assert.equal(routes.length, 1)
+    assert.equal(routes[0]?.kind, 'prefix')
+    assert.equal(routes[0]?.path, '/dsh-nebula/api')
+    // dsh ≥ 0.2.2-rc.2 defaults an omitted policy to `required`; the route
+    // must stay reachable from the settings page without a Token Cookie.
+    assert.equal(routes[0]?.auth, 'anonymous')
   })
 })
